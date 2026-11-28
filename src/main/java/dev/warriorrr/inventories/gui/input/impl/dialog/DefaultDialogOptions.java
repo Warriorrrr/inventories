@@ -1,6 +1,5 @@
 package dev.warriorrr.inventories.gui.input.impl.dialog;
 
-import io.papermc.paper.registry.data.dialog.input.DialogInput;
 import io.papermc.paper.registry.data.dialog.input.TextDialogInput;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
