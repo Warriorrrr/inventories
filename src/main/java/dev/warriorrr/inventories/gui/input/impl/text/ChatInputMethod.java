@@ -107,7 +107,7 @@ public class ChatInputMethod implements UserInputMethod<ChatInputOptionsBuilder>
             return;
         }
 
-        final List<InputResponse> responses = session.inputFunction().apply(new PlayerInput(plain));
+        final List<InputResponse> responses = session.inputFunction().apply(new PlayerInput(player, plain));
 
         for (final InputResponse response : responses) {
             switch (response) {

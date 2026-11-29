@@ -60,7 +60,7 @@ public class InventoriesTestPlugin extends JavaPlugin implements Listener {
                                         })*/
                                         .title(Component.text("Your input:"))
                                         .onInput(input -> {
-                                            ctx.getSource().getSender().sendPlainMessage("You sent: " + input.getText());
+                                            ctx.getSource().getSender().sendPlainMessage("You sent: " + input.text());
                                             return Collections.singletonList(InputResponse.finish());
                                         })
                                 )).build())

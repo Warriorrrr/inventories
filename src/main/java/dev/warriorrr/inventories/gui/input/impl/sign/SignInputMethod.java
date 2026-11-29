@@ -91,7 +91,7 @@ public class SignInputMethod implements UserInputMethod<SignInputOptionsBuilder>
         }
 
         final String input = PlainTextComponentSerializer.plainText().serialize(event.lines().getFirst());
-        final List<InputResponse> responses = session.inputFunction().apply(new PlayerInput(input));
+        final List<InputResponse> responses = session.inputFunction().apply(new PlayerInput(player, input));
 
         for (final InputResponse response : responses) {
             switch (response) {

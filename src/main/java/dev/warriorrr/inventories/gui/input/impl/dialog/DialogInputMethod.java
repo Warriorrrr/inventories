@@ -74,7 +74,7 @@ public class DialogInputMethod implements UserInputMethod<DialogInputOptionsBuil
                     )));
 
             if (options.inputFunction != null) {
-                options.clickHandlers.put(confirmKey, response -> options.inputFunction.apply(new PlayerInput(response.getText("input"))));
+                options.clickHandlers.put(confirmKey, response -> options.inputFunction.apply(new PlayerInput(player, response.getText("input"))));
             }
         }
 

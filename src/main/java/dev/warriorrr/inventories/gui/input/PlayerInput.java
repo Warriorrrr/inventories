@@ -1,13 +1,9 @@
 package dev.warriorrr.inventories.gui.input;
 
-public class PlayerInput {
-    private final String text;
+import org.bukkit.entity.Player;
 
-    public PlayerInput(final String text) {
-        this.text = text;
-    }
-
+public record PlayerInput(Player player, String text) {
     public String getText() {
-        return this.text;
+        return this.text();
     }
 }
