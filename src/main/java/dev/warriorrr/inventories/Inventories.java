@@ -4,7 +4,7 @@ import com.google.common.base.Preconditions;
 import dev.warriorrr.inventories.gui.MenuHistory;
 import dev.warriorrr.inventories.gui.MenuInventory;
 import dev.warriorrr.inventories.gui.MenuItem;
-import dev.warriorrr.inventories.gui.input.BuiltinInputMethods;
+import dev.warriorrr.inventories.gui.input.InputMethods;
 import dev.warriorrr.inventories.gui.input.InputMethodRegistry;
 import dev.warriorrr.inventories.gui.input.InputMethodKey;
 import dev.warriorrr.inventories.gui.input.InputOptionsBuilder;
@@ -119,9 +119,9 @@ public class Inventories {
         protected Builder(final JavaPlugin plugin) {
             this.plugin = plugin;
 
-            addInputMethod(BuiltinInputMethods.DIALOG, new DialogInputMethod());
-            addInputMethod(BuiltinInputMethods.SIGN, new SignInputMethod(plugin));
-            addInputMethod(BuiltinInputMethods.CHAT, new ChatInputMethod(plugin));
+            addInputMethod(InputMethods.DIALOG, new DialogInputMethod());
+            addInputMethod(InputMethods.SIGN, new SignInputMethod(plugin));
+            addInputMethod(InputMethods.CHAT, new ChatInputMethod(plugin));
         }
 
         public <T extends InputOptionsBuilder> Builder addInputMethod(final InputMethodKey<T> key, final UserInputMethod<T> method) {
@@ -134,7 +134,7 @@ public class Inventories {
          *
          * @param key The key for the method to remove.
          * @return {@code this}
-         * @see BuiltinInputMethods#keys()
+         * @see InputMethods#keys()
          */
         public Builder removeInputMethod(final Key key) {
             this.inputMethods.remove(key);

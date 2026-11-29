@@ -79,6 +79,7 @@ public interface ClickAction {
         return new UserInputAction<>(title, completion -> Collections.singletonList(inputFunction.apply(completion)));
     }
 
+    @Deprecated(forRemoval = true, since = "1.1.6")
     static UserInputAction<InputOptionsBuilder> userInput(final TextLength textLength, final Consumer<InputOptionsBuilder> builder) {
         return new UserInputAction<>(textLength, builder);
     }

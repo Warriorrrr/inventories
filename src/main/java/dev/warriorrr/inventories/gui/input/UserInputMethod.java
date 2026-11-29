@@ -10,9 +10,10 @@ public interface UserInputMethod<T extends InputOptionsBuilder> {
     /**
      * {@return the maximum supported text length for this input method type}
      */
+    @Deprecated(forRemoval = true, since = "1.1.6")
     TextLength maximumTextLength();
 
-    @ApiStatus.Internal
+    @ApiStatus.OverrideOnly
     T newOptionsBuilder();
 
     default void disable() {}

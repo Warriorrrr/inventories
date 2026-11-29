@@ -30,6 +30,7 @@ public class UserInputAction<T extends InputOptionsBuilder> implements ClickActi
         this(TextLengths.SHORT, builder -> builder.title(title).onInput(inputFunction));
     }
 
+    @Deprecated(forRemoval = true, since = "1.1.6")
     public UserInputAction(@Nullable TextLength desiredSupportedTextLength, Consumer<T> configurer) {
         this.key = null;
         this.desiredSupportedTextLength = desiredSupportedTextLength;

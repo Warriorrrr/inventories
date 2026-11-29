@@ -6,21 +6,13 @@ import dev.warriorrr.inventories.event.input.StartAwaitingInputEvent;
 import dev.warriorrr.inventories.gui.MenuInventory;
 import dev.warriorrr.inventories.gui.MenuItem;
 import dev.warriorrr.inventories.gui.action.ClickAction;
-import dev.warriorrr.inventories.gui.input.BuiltinInputMethods;
+import dev.warriorrr.inventories.gui.input.InputMethods;
 import dev.warriorrr.inventories.gui.input.impl.text.ChatInputMethod;
 import dev.warriorrr.inventories.gui.input.impl.text.ChatInputOptionsBuilder;
 import dev.warriorrr.inventories.gui.input.response.InputResponse;
 import io.papermc.paper.command.brigadier.Commands;
-import io.papermc.paper.dialog.Dialog;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
-import io.papermc.paper.registry.data.dialog.ActionButton;
-import io.papermc.paper.registry.data.dialog.DialogBase;
-import io.papermc.paper.registry.data.dialog.action.DialogAction;
-import io.papermc.paper.registry.data.dialog.input.DialogInput;
-import io.papermc.paper.registry.data.dialog.type.DialogType;
-import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -28,7 +20,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Collections;
-import java.util.List;
 
 public class InventoriesTestPlugin extends JavaPlugin implements Listener {
     @Override
@@ -42,7 +33,7 @@ public class InventoriesTestPlugin extends JavaPlugin implements Listener {
                         .title(Component.text("hi"))
                         .rows(3)
                         .addItem(MenuItem.builder(Material.RED_WOOL)
-                                .action(ClickAction.userInput(BuiltinInputMethods.DIALOG, b -> b
+                                .action(ClickAction.userInput(InputMethods.DIALOG, b -> b
                                         /*.dialog(Dialog.create(builder -> builder.empty()
                                                 .type(DialogType.confirmation(
                                                         ActionButton.create(

@@ -42,6 +42,7 @@ public class InputMethodRegistry {
         return (UserInputMethod<T>) this.methods.get(key.key());
     }
 
+    @Deprecated(forRemoval = true, since = "1.1.6")
     public <T extends InputOptionsBuilder> UserInputMethod<T> methodFor(final TextLength textLength) {
         final Map.Entry<TextLength, UserInputMethod<?>> ceil = this.methodsByLength.ceilingEntry(textLength);
         if (ceil != null) {
